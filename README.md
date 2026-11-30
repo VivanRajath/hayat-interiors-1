@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hayat Interiors — Website
 
-## Getting Started
+Marketing site for Hayat Interiors, Bangalore. Built with Next.js 16 (App Router, Cache Components), Tailwind CSS v4 and AOS scroll animations.
 
-First, run the development server:
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+- **Text, services, projects, testimonials, contact details:** `src/lib/data.ts`
+- **Brand colours & fonts:** `src/app/globals.css` (`--color-brand: #1B5E4F`, `--color-slate: #697174`)
+- **Images:** `public/`
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/services` | Services |
+| `/our-projects`, `/our-projects/[slug]` | Portfolio & project details |
+| `/design-process` | Design process |
+| `/about-hayat-interiors` | About |
+| `/contact` | Contact & consultation form |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy (Vercel)
 
-## Deploy on Vercel
+Import the GitHub repo in Vercel — settings are read from `vercel.json` (Next.js preset, Mumbai `bom1` region, security headers, image caching, legacy-URL redirects). No environment variables are required.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> The contact form currently opens WhatsApp with the enquiry pre-filled. To receive enquiries by email instead, add an API route or a form service and update `src/components/ContactForm.tsx`.
