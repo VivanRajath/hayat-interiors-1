@@ -26,7 +26,7 @@ export default function ServicesPage() {
       />
 
       {/* Quick index */}
-      <div className="sticky top-[76px] z-30 border-b border-line bg-cream/90 backdrop-blur-md md:top-[84px]">
+      <div className="sticky top-[76px] z-30 border-b border-line bg-cream/90 backdrop-blur-md transition-[top] duration-500 ease-out md:top-[84px] [html[data-nav-hidden]_&]:top-0">
         <div className="container-x no-scrollbar flex gap-2 overflow-x-auto py-3">
           {services.map((s) => (
             <a

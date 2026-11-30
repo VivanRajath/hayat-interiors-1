@@ -19,12 +19,42 @@ export default function Header() {
     setOpen(false);
   }
 
+  const [hidden, setHidden] = useState(false);
+
+  // Hide the navbar while scrolling down, reveal it as soon as the user scrolls up.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const update = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      setScrolled(y > 40);
+      if (y < 120) setHidden(false); // always visible near the top
+      else if (delta > 6) setHidden(true); // scrolling down
+      else if (delta < -6) setHidden(false); // scrolling up
+      if (Math.abs(delta) > 6) lastY = y;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const navHidden = hidden && !open;
+
+  // Lets other sticky elements (e.g. the services quick-links bar) follow the navbar.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-nav-hidden", navHidden);
+  }, [navHidden]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -34,7 +64,11 @@ export default function Header() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "py-2" : "py-3 md:py-5"}`}>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out ${scrolled ? "py-2" : "py-3 md:py-5"} ${
+          navHidden ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"
+        }`}
+      >
         <div className="container-x">
           <div
             className={`flex items-center justify-between rounded-full py-2 pr-2 pl-5 ring-1 backdrop-blur-xl transition-all duration-500 md:pl-6 ${
